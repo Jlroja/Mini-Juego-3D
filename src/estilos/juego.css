@@ -129,15 +129,6 @@ body.jugando .btn-ver { display: none; }
 .nombre__botones { display: flex; justify-content: center; align-items: flex-start; gap: 14px; margin-top: 20px; }
 .nombre__botones .btn-listo { margin: 0; }
 
-.cabana__numero { display: table; margin: 0 auto 8px; padding: 4px 16px 6px; border-radius: 999px; color: #fff; font-family: "Lilita One", sans-serif; font-size: 16px; letter-spacing: 1px; }
-.modal__caja h2.cabana__titulo { margin: 0 44px 10px; font-size: clamp(28px, 4.5vw, 40px); letter-spacing: 1px; line-height: 1.1; }
-.cabana__presenta { margin: 0 0 16px; text-align: center; font-size: 18px; font-weight: 700; }
-.cabana__presenta b { font-weight: 900; }
-.cabana__texto { padding: 18px 22px; border-radius: 20px; background: #f3f0ff; font-size: 18px; line-height: 1.55; user-select: text; -webkit-user-select: text; }
-.cabana__texto h3 { margin: 0 0 10px; font-family: "Lilita One", sans-serif; font-weight: 400; font-size: 24px; color: var(--cielo-2); }
-.cabana__texto p { margin: 0 0 12px; }
-.cabana__texto ul { margin: 0 0 12px; padding-left: 24px; }
-.cabana__texto > :last-child { margin-bottom: 0; }
 .tecla-enter { height: 52px; font-size: 18px; letter-spacing: 1px; background: linear-gradient(180deg, #d9ffe6, #6fe09b); }
 
 @media (max-width: 760px), (max-aspect-ratio: 1/1) {
@@ -150,3 +141,96 @@ body.jugando .btn-ver { display: none; }
 .fundido { position: fixed; inset: 0; z-index: 9; background: var(--tinta); opacity: 0; transition: opacity .35s; }
 .fundido.activo { opacity: 1; }
 .fundido[hidden] { display: none; }
+
+/* ---------- El libro de la cabaña (páginas que se pasan con flechas) ---------- */
+.libro { position: relative; display: flex; flex-direction: column; align-items: center; gap: 14px; animation: aparecer .25s ease-out; }
+.libro__cerrar { top: -12px; right: -12px; z-index: 3; }
+
+/* Las tapas: un borde de cuero del color del tema */
+.libro__tapa {
+  --color-tema: #7b5cff;
+  padding: 12px; border-radius: 16px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--color-tema) 70%, #000), color-mix(in srgb, var(--color-tema) 45%, #000));
+  box-shadow: 0 14px 0 rgba(0, 0, 0, .25), var(--sombra);
+}
+.libro__hojas {
+  position: relative; display: grid; grid-template-columns: 1fr 1fr;
+  width: min(1040px, calc(100vw - 60px), calc((100vh - 170px) * 1.45)); aspect-ratio: 1.45;
+  perspective: 2400px; container-type: inline-size;
+  font-size: 1.24cqw;
+}
+.libro__hojas--una { grid-template-columns: 1fr; width: min(560px, calc(100vw - 40px), calc((100vh - 170px) * .72)); aspect-ratio: .72; font-size: max(13px, 2.5cqw); }
+.libro__hojas--una .libro__pagina--der { display: none; }
+.libro__pagina { position: relative; min-width: 0; min-height: 0; }
+
+/* Una página de papel */
+.pagina {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  background: #fbf4e2; color: #3a2c1a; overflow: hidden;
+}
+.pagina__contenido {
+  flex: 1; overflow: auto; padding: 6% 9% 3%;
+  font-size: 1em; line-height: 1.42; user-select: text; -webkit-user-select: text;
+}
+.pagina__contenido h3 { margin: 0 0 .55em; font-family: "Lilita One", sans-serif; font-weight: 400; font-size: 1.7em; line-height: 1.1; color: var(--color-tema); }
+.pagina__contenido p { margin: 0 0 .8em; }
+.pagina__contenido ul { margin: 0 0 .8em; padding-left: 1.2em; }
+.pagina__contenido li { margin-bottom: .3em; }
+.pagina__contenido b { color: #1d1442; }
+.pagina__contenido blockquote {
+  margin: .9em 0; padding: .6em .9em; border-left: .3em solid var(--color-tema); border-radius: 0 .6em .6em 0;
+  background: color-mix(in srgb, var(--color-tema) 12%, transparent); font-style: italic; font-weight: 800;
+}
+.pagina__contenido > :last-child { margin-bottom: 0; }
+.pagina__imagen { margin: 0 0 .8em; padding: .4em; background: #fff; border-radius: .3em; box-shadow: 0 .15em .5em rgba(58, 44, 26, .25); transform: rotate(-.6deg); }
+.pagina__imagen { width: fit-content; max-width: 100%; margin-inline: auto; }
+.pagina__imagen img { display: block; max-width: 100%; max-height: 15em; object-fit: contain; }
+.pagina__imagen .recorte { width: calc(7em * var(--r, 1.33)); max-width: 100%; aspect-ratio: var(--r, 1.33); margin: 0 auto; background-repeat: no-repeat; }
+.pagina__numero { flex: none; padding: 0 0 4%; text-align: center; font-family: "Lilita One", sans-serif; font-size: .85em; color: #a08a66; }
+.pagina__cargando { margin-top: 40%; text-align: center; color: #a08a66; }
+.pagina--blanca { background: #fbf4e2; }
+
+/* Sombra del lomo: la página izquierda se oscurece hacia la derecha y viceversa */
+.libro__pagina--izq .pagina, .hoja__cara--reves .pagina { border-radius: 6px 0 0 6px; background-image: linear-gradient(to left, rgba(90, 60, 20, .22), transparent 9%); }
+.libro__pagina--der .pagina, .libro__hoja--adelante .hoja__cara:not(.hoja__cara--reves) .pagina,
+.libro__hoja--atras .hoja__cara--reves .pagina { border-radius: 0 6px 6px 0; background-image: linear-gradient(to right, rgba(90, 60, 20, .22), transparent 9%); }
+.libro__hoja--atras .hoja__cara:not(.hoja__cara--reves) .pagina { border-radius: 6px 0 0 6px; background-image: linear-gradient(to left, rgba(90, 60, 20, .22), transparent 9%); }
+.libro__hojas--una .pagina { border-radius: 6px; background-image: linear-gradient(to right, rgba(90, 60, 20, .18), transparent 6%); }
+
+/* Portada (primera página) */
+.pagina--portada .pagina__contenido { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 10%; }
+.portada__numero { padding: .25em 1em .35em; border-radius: 999px; color: #fff; font-family: "Lilita One", sans-serif; font-size: 1.05em; letter-spacing: 1px; }
+.pagina__contenido .portada__titulo { margin: .6em 0 .5em; font-family: "Lilita One", sans-serif; font-weight: 400; font-size: 2.7em; line-height: 1.05; }
+.portada__adorno { width: 30%; height: .25em; border-radius: 1em; margin-bottom: 1.4em; }
+.portada__presenta { margin: 0 0 1.6em; font-size: 1.05em; }
+.portada__presenta b { display: block; margin-top: .2em; font-size: 1.5em; font-weight: 900; }
+.portada__curso { margin: 0; font-size: .85em; color: #a08a66; font-weight: 700; }
+
+/* La hoja que gira al pasar de página */
+.libro__hoja { position: absolute; top: 0; bottom: 0; width: 50%; z-index: 2; transform-style: preserve-3d; animation: .7s cubic-bezier(.45, .05, .35, 1) forwards; }
+.libro__hoja--adelante { left: 50%; transform-origin: left center; animation-name: hojaAdelante; }
+.libro__hoja--atras { left: 0; transform-origin: right center; animation-name: hojaAtras; }
+.hoja__cara { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.hoja__cara--reves { transform: rotateY(180deg); }
+@keyframes hojaAdelante { to { transform: rotateY(-180deg); } }
+@keyframes hojaAtras { to { transform: rotateY(180deg); } }
+
+/* Con una sola página la nueva entra deslizándose */
+.entra-adelante .pagina { animation: entraAdelante .3s ease-out; }
+.entra-atras .pagina { animation: entraAtras .3s ease-out; }
+@keyframes entraAdelante { from { opacity: 0; transform: translateX(8%); } }
+@keyframes entraAtras { from { opacity: 0; transform: translateX(-8%); } }
+
+/* Flechas y contador */
+.libro__controles { display: flex; align-items: center; gap: 18px; }
+.libro__flecha {
+  width: 54px; height: 54px; border-radius: 50%; font-size: 22px; color: var(--tinta);
+  background: var(--amarillo); box-shadow: 0 5px 0 var(--amarillo-osc); transition: opacity .15s;
+}
+.libro__flecha:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 1px 0 var(--amarillo-osc); }
+.libro__flecha:disabled { opacity: .35; cursor: default; }
+.libro__contador { min-width: 150px; text-align: center; color: #fff; font-family: "Lilita One", sans-serif; font-size: 18px; letter-spacing: .5px; }
+.libro__ayuda { margin: 0; color: #fff; font-weight: 700; font-size: 14px; opacity: .85; text-align: center; }
+.libro__ayuda kbd { min-width: 24px; height: 24px; font-size: 12px; }
+@media (max-width: 760px), (max-aspect-ratio: 1/1) { .libro__ayuda { display: none; } .libro__cerrar { top: -8px; right: -8px; } }
+@media (prefers-reduced-motion: reduce) { .libro__hoja, .entra-adelante .pagina, .entra-atras .pagina { animation-duration: .01s; } }

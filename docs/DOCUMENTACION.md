@@ -11,7 +11,7 @@ Un mini juego 3D que corre en el navegador, hecho para **exponer temas vistos en
 
 - El jugador maneja un **personaje** que camina por un **mundo 3D**.
 - En el mundo hay un **carro**: el personaje puede subirse, conducirlo y bajarse.
-- El mundo tiene 8 **cabañas de madera** (las paradas), cada una con un **letrero** con su tema. Frente a la puerta se presiona **Enter**, se escribe el **nombre del estudiante** y el personaje **entra a la cabaña**. Adentro hay una **mesa con un libro**: al hacerle clic se abre la **reflexión** del tema para exponerla.
+- El mundo tiene 8 **cabañas de madera** (las paradas), cada una con un **letrero** con su tema. Frente a la puerta se presiona **Enter**, se escribe el **nombre del estudiante** y el personaje **entra a la cabaña**. Adentro hay una **mesa con un libro**: al hacerle clic se abre un **libro en pantalla** con la reflexión del tema, página por página, para exponerla.
 - Junto al punto de inicio hay un **tablero de instrucciones** (se abre al acercarse o al hacerle clic) y en la esquina superior izquierda un **mapa** con las cabañas, que se agranda con un clic.
 - El juego tiene **música de fondo y efectos de sonido**.
 - En el menú de inicio se puede **personalizar** el color de la camiseta, el pantalón y los zapatos del personaje, y también **ver el carro** y cambiarle el color (carrocería y asiento).
@@ -31,7 +31,8 @@ Un mini juego 3D que corre en el navegador, hecho para **exponer temas vistos en
 | A / D (en el carro) | Girar a la izquierda / derecha | ✅ Funciona |
 | Enter | Frente a la puerta de una cabaña: pedir el nombre y entrar. Dentro: abrir el libro (junto a la mesa) o salir (junto a la puerta). Junto al tablero: ver las instrucciones | ✅ Funciona |
 | Clic en el libro | Dentro de la cabaña: abrir la reflexión del tema | ✅ Funciona |
-| Esc | Cerrar la ventana abierta (instrucciones, nombre o reflexión) | ✅ Funciona |
+| ← → (o los botones ◀ ▶) | Con el libro abierto: pasar a la página siguiente o volver a la anterior | ✅ Funciona |
+| Esc | Cerrar la ventana abierta (instrucciones, nombre o libro) | ✅ Funciona |
 | M o clic en el mapa | Agrandar o achicar el mapa | ✅ Funciona |
 | Clic en el tablero "?" | Abrir las instrucciones | ✅ Funciona |
 
@@ -141,7 +142,7 @@ mini-juego-3d/
 | Carpeta | Qué va ahí |
 |---|---|
 | `contenidos/paradas/` | Un archivo de texto por cabaña, con el nombre de su tema: `arbol-genealogico.md`, `dba.md`… Es la reflexión que aparece al entrar. |
-| `contenidos/imagenes/` | Imágenes que acompañan los textos de las paradas. |
+| `contenidos/imagenes/` | Imágenes que acompañan los textos de las paradas. Ya está `linea-de-aprendizaje.png` (el dibujo de la línea de tiempo). |
 
 Los textos están aquí y no dentro del código para que **se puedan editar sin programar**: se cambia el archivo y el juego muestra el texto nuevo.
 
@@ -213,7 +214,7 @@ Los textos están aquí y no dentro del código para que **se puedan editar sin 
 | Archivo | Qué hace |
 |---|---|
 | `src/ui/menuUI.js` | Lógica de los botones del menú: panel de personalizar, paleta de colores, ventana de controles, el botón "Ver carro / Ver personaje" y la cortina de "¡PREPARADOS!" al pulsar JUGAR. |
-| `src/ui/juegoUI.js` | Las ventanas del juego: instrucciones, cuadro que pide el nombre del estudiante y panel con la reflexión (lee el archivo `.md` de la cabaña). Recuerda el último nombre escrito. |
+| `src/ui/juegoUI.js` | Las ventanas del juego: instrucciones, cuadro que pide el nombre del estudiante y el **libro** de la cabaña (lee el archivo `.md`, lo parte en páginas y las muestra de a dos, con la hoja que gira al pasar). Recuerda el último nombre escrito. |
 | `src/ui/Minimapa.js` | El mapa de la esquina: dibuja el camino, las cabañas numeradas, el tablero, el carro y la flecha del jugador. Se agranda con un clic o con M y muestra la lista de temas. |
 | `src/estilos/menu.css` | Estilos del menú de inicio. |
 | `src/estilos/juego.css` | Estilos de la pantalla de juego: botón de menú, barra de indicaciones, aviso amarillo de "Pulsa E", botón "Ver carro" y ocultar el menú al jugar. |
@@ -235,7 +236,7 @@ Los textos están aquí y no dentro del código para que **se puedan editar sin 
 | `arte/blender/interior_cabana.blend` | Archivo editable del interior. |
 | `herramientas/blender/crear_interior.py` | Script de Blender que modela el interior (25 piezas), lo exporta y guarda el `.blend`. |
 | `herramientas/blender/crear_cabana.py` | Script de Blender que modela la cabaña pieza por pieza, la exporta a `cabana.glb` y guarda el `.blend`. |
-| `public/contenidos/paradas/*.md` | La reflexión de cada tema (8 archivos). **Por ahora tienen un texto de ejemplo.** |
+| `public/contenidos/paradas/*.md` | La reflexión de cada tema (8 archivos). `linea-de-aprendizaje.md` ya tiene su contenido (11 páginas); **los otros 7 tienen texto de ejemplo.** |
 | `herramientas/blender/rig_personaje.py` | Script de Blender que le pone el esqueleto al personaje, reparte cada parte del cuerpo entre los huesos y exporta el `.glb` y el `.blend`. |
 
 > Los archivos `.gitkeep` solo sirven para que las carpetas vacías no se pierdan. Se pueden borrar cuando la carpeta tenga contenido.
@@ -329,11 +330,28 @@ El juego busca por nombre `Puerta`, `Punto_Letrero` y el material `puerta`; si s
 
 **El interior.** Se modeló con `crear_interior.py` (25 piezas: `Piso_Interior`, `Pared_Interior_*`, `Techo_Interior`, `Mesa`, `Libro`, `Silla_*`, `Chimenea_Interior`, `Estante`, `Cartel_Interior`, `Banca`, `Lampara`, `Vela`, `Alfombra`, `Ventana_Interior_*`, `Puerta_Salida`…). Mide 8 × 7 m: es más grande por dentro que la cabaña por fuera para que el personaje y la cámara quepan. Es **un solo cuarto para las 8 cabañas**, escondido 60 m bajo el suelo; al entrar cambia el cartel de la pared y el color del libro y de la puerta. Dentro, la cámara no atraviesa las paredes, no se ve el mapa y no se puede usar el carro.
 
-**El libro.** Está abierto en la mitad de la mesa, con un letrerito "CLIC" flotando encima. Al hacerle clic (o con Enter estando junto a la mesa) se abre el panel con el tema, quién presenta y la reflexión. Se cierra con Esc, con la ✕ o con "CERRAR EL LIBRO".
+**El libro.** Está abierto en la mitad de la mesa, con un letrerito "CLIC" flotando encima. Al hacerle clic (o con Enter estando junto a la mesa) se abre en pantalla un **libro abierto**, con tapas del color de la cabaña:
+- La **primera página (portada)** se arma sola: número de cabaña, tema, quién presenta (el nombre escrito al entrar) y "Universidad del Valle · Encuentros Vida Universitaria". El cuadro del nombre ya viene con **Javier Lasso** escrito (`NOMBRE_INICIAL` en `juegoUI.js`); si se escribe otro, se recuerda ese.
+- Las demás páginas salen del archivo `.md` del tema. En pantallas anchas se ven **dos páginas** a la vez y, al pasar, una hoja gira sobre el lomo como en un libro de verdad. En celulares o pantallas angostas se ve **una página** a la vez.
+- Se pasa de página con los botones **◀ ▶** o con las flechas **← →** del teclado. Abajo dice en qué página se va.
+- Se cierra con Esc o con la ✕.
 
 **Salir.** Junto a la puerta (por donde se entró) aparece "Pulsa Enter para salir de la cabaña"; el personaje vuelve a quedar frente a las escaleras.
 
-**Cambiar una reflexión.** Se edita su archivo en `public/contenidos/paradas/` (se llama igual que el `id` del tema). `# ` es un título, `- ` un punto de lista, `**texto**` negrita y una línea en blanco separa párrafos.
+**Cambiar una reflexión.** Se edita su archivo en `public/contenidos/paradas/` (se llama igual que el `id` del tema). Lo que entiende:
+
+| Se escribe | Sale en el libro |
+|---|---|
+| `---` (sola en una línea) | **Página nueva** |
+| `# Título` | Título de la página |
+| `- texto` | Punto de una lista |
+| `> texto` | Frase destacada (recuadro de color) |
+| `**texto**` | Negrita |
+| Línea en blanco | Separa párrafos |
+| `![texto](imagenes/archivo.png)` | Imagen de `public/contenidos/imagenes/` |
+| `![texto](imagenes/archivo.png#x,y,ancho,alto)` | Solo un **pedazo** de la imagen. Los 4 números son porcentajes de la imagen: dónde empieza (x, y) y cuánto mide (ancho, alto). Así se muestra cada año del dibujo de la línea de tiempo sin tener que recortar la imagen. |
+
+Si una página tiene demasiado texto, aparece una barra para desplazarse dentro de ella; mejor partirla en dos con `---`.
 
 **Tablero de instrucciones.** Está a la izquierda del punto de inicio (el carro queda a la derecha), con un "?" amarillo flotando encima. Las instrucciones se abren al acercarse a menos de 1.9 m, con Enter estando junto a él, o haciéndole clic desde cualquier distancia.
 
@@ -368,7 +386,7 @@ El juego busca por nombre `Puerta`, `Punto_Letrero` y el material `puerta`; si s
 | 3b | Personaje con esqueleto: caminar, correr y saltar; cámara que lo sigue | ✅ Hecho |
 | 4 | Carro: diseño, subir, bajar, conducir y cambiarle el color en el menú | ✅ Hecho |
 | 5 | Cabañas (paradas): letrero, pedir nombre, entrar, libro con la reflexión; instrucciones y mapa | ✅ Hecho |
-| 6 | Reflexión de cada tema | ⏳ Pendiente (los 8 archivos tienen texto de ejemplo) |
+| 6 | Reflexión de cada tema | 🔄 En curso (lista: Línea de aprendizaje · faltan 7) |
 | 7 | Música y efectos de sonido | ⏳ Pendiente |
 | 8 | Pulido final y prueba de la exposición | ⏳ Pendiente |
 
@@ -440,3 +458,15 @@ El juego busca por nombre `Puerta`, `Punto_Letrero` y el material `puerta`; si s
 - **Interfaz:** cortina oscura al entrar y salir (`fundir` en `juegoUI.js`), el botón del panel ahora dice "CERRAR EL LIBRO" y se actualizaron las instrucciones.
 - **Configuración:** bloque `INTERIOR` en `mundo.js` y la ruta del interior en `rutas.js`.
 - **Probado:** el modelo se revisó con una imagen de Blender y el código pasa la revisión de sintaxis. **Falta probarlo en el navegador.**
+
+### 2026-11-28 — El libro con páginas y la Línea de aprendizaje
+- **Libro en pantalla:** el panel de la reflexión se cambió por un **libro abierto** (`index.html`, `juegoUI.js`, `juego.css`): portada automática con el tema y quien presenta, dos páginas a la vez (una en celular), hoja que gira al pasar de página, botones ◀ ▶, flechas ← → del teclado y contador de páginas.
+- **Formato de los textos:** `---` crea una página nueva; se agregaron imágenes `![...](...)`, recortes de imagen (`#x,y,ancho,alto`) y frases destacadas con `>`. Los textos viejos siguen funcionando (salen en una sola página).
+- **Contenido de "Línea de aprendizaje"** (`linea-de-aprendizaje.md`), escrito siguiendo la *Pauta para desarrollar la composición final* (Univalle, Universidad y Culturas): por qué se eligió el tema, el dibujo completo, una página por año (2020 cambiar de ciudad, 2021 trabajo en equipo, 2022 hábitos de estudio, 2023 cambio de carrera, 2026 conducir) respondiendo **¿qué aprendí?, ¿cómo?, ¿quién estuvo? y ¿por qué es significativo?**, lo que se descubre al ver la línea completa, lo que el curso hizo replantear (capital cultural, adaptación a la universidad), hacia dónde se va y el cierre (el carro del juego como símbolo de "llevar el volante" de la propia formación).
+- **Imagen:** `public/contenidos/imagenes/linea-de-aprendizaje.png` (foto del dibujo).
+- **Instrucciones:** el paso 5 ahora explica que se abre un libro y cómo pasar las páginas.
+- **Probado** en el navegador (Edge sin ventana) a 1366×768 y 420×800: abre el libro, la hoja gira, las flechas y los botones pasan las páginas, ningún texto se sale de su página y no hay errores en la consola.
+
+### 2026-11-28 — Portada del libro
+- La portada dice **Universidad del Valle** y **Encuentros Vida Universitaria**.
+- El cuadro del nombre ya viene con **Javier Lasso** escrito (se puede cambiar). Se olvidaron los nombres de prueba guardados antes en el navegador.
