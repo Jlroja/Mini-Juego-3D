@@ -236,7 +236,10 @@ Los textos están aquí y no dentro del código para que **se puedan editar sin 
 | `arte/blender/interior_cabana.blend` | Archivo editable del interior. |
 | `herramientas/blender/crear_interior.py` | Script de Blender que modela el interior (25 piezas), lo exporta y guarda el `.blend`. |
 | `herramientas/blender/crear_cabana.py` | Script de Blender que modela la cabaña pieza por pieza, la exporta a `cabana.glb` y guarda el `.blend`. |
-| `public/contenidos/paradas/*.md` | La reflexión de cada tema (8 archivos). `linea-de-aprendizaje.md` ya tiene su contenido (11 páginas); **los otros 7 tienen texto de ejemplo.** |
+| `public/contenidos/paradas/*.md` | La reflexión de cada tema (8 archivos). `linea-de-aprendizaje.md` ya tiene su contenido (8 páginas con la portada, solo ideas clave); **los otros 7 tienen texto de ejemplo.** |
+| `docs/guion-exposicion.pdf` | Guion para exponer "Línea de aprendizaje" (texto seguido, sin tiempos ni indicaciones). También sirve como archivo para subir al Classroom. |
+| `docs/guion-exposicion.html` | El mismo guion en versión editable. Después de cambiarlo, se abre en el navegador y se imprime como PDF. |
+| `Pauta Muestra final 2026.pdf`, `Que es aprender -Tynjala.pdf`, `Bruner, Voluntad de aprender - Notas.pdf` | La pauta de la composición y los dos textos de clase con los que se contrasta la línea. El juego no los carga. |
 | `herramientas/blender/rig_personaje.py` | Script de Blender que le pone el esqueleto al personaje, reparte cada parte del cuerpo entre los huesos y exporta el `.glb` y el `.blend`. |
 
 > Los archivos `.gitkeep` solo sirven para que las carpetas vacías no se pierdan. Se pueden borrar cuando la carpeta tenga contenido.
@@ -334,6 +337,7 @@ El juego busca por nombre `Puerta`, `Punto_Letrero` y el material `puerta`; si s
 - La **primera página (portada)** se arma sola: número de cabaña, tema, quién presenta (el nombre escrito al entrar) y "Universidad del Valle · Encuentros Vida Universitaria". El cuadro del nombre ya viene con **Javier Lasso** escrito (`NOMBRE_INICIAL` en `juegoUI.js`); si se escribe otro, se recuerda ese.
 - Las demás páginas salen del archivo `.md` del tema. En pantallas anchas se ven **dos páginas** a la vez y, al pasar, una hoja gira sobre el lomo como en un libro de verdad. En celulares o pantallas angostas se ve **una página** a la vez.
 - Se pasa de página con los botones **◀ ▶** o con las flechas **← →** del teclado. Abajo dice en qué página se va.
+- El tamaño de la letra depende del tamaño del libro, no de la ventana: las páginas se ven igual en el computador y en el proyector.
 - Se cierra con Esc o con la ✕.
 
 **Salir.** Junto a la puerta (por donde se entró) aparece "Pulsa Enter para salir de la cabaña"; el personaje vuelve a quedar frente a las escaleras.
@@ -470,3 +474,16 @@ Si una página tiene demasiado texto, aparece una barra para desplazarse dentro 
 ### 2026-11-28 — Portada del libro
 - La portada dice **Universidad del Valle** y **Encuentros Vida Universitaria**.
 - El cuadro del nombre ya viene con **Javier Lasso** escrito (se puede cambiar). Se olvidaron los nombres de prueba guardados antes en el navegador.
+
+### 2026-11-30 — Composición final de 7 minutos: libro corto y guion
+- **Enfoque:** las preguntas de la pauta son una orientación, no un cuestionario. De la línea se eligieron **trabajo en equipo (2021)** y **cambio de carrera (2023)**, contrastados con Bruner (*La voluntad de aprender*) y Tynjälä (*¿Qué es aprender?*). Pregunta central: **¿qué convierte una experiencia en un aprendizaje significativo?**
+- **Libro** (`linea-de-aprendizaje.md`): pasó a 8 páginas con la portada (se ven de a dos), solo con dibujos, ideas clave y preguntas. Lo que se dice está en el guion.
+- **Guion** (`docs/guion-exposicion.pdf` y su versión editable `.html`): 2 páginas, unas 680 palabras y tiempos por sección. Planeado para 6:30. Tiene dos espacios de 15 segundos para contar ejemplos propios.
+- **Letra y dibujos** (`src/estilos/juego.css`): el texto y los recortes del dibujo se ven más grandes, y la letra ahora crece con el libro.
+- **Probado** en Edge sin ventana (1920×1080, 1366×768 y tamaño de celular), abriendo el libro directamente: ninguna página se desborda. Falta ensayar el recorrido completo y medir el tiempo en voz alta.
+
+### 2026-11-30 — Guion seguido y con la experiencia propia
+- **Guion** (`docs/guion-exposicion.pdf` y `.html`): reemplaza la primera versión. Ahora es un texto seguido, **sin tiempos, secciones, recuadros ni indicaciones**.
+- **Trabajo en equipo:** se quitaron la idea de repartir el proyecto y el ejemplo que había que preparar. Ahora habla de los muchos trabajos en grupo de la vida estudiantil, donde se comparten experiencia, formación y conocimientos.
+- **Cambio de carrera:** cuenta el paso de la Tecnología en Sistemas en Zarzal, lejos de la familia, a Ingeniería en Cali, una carrera profesional cerca de ella.
+- **Libro** (`linea-de-aprendizaje.md`): sigue teniendo 8 páginas, con las ideas clave ajustadas al nuevo guion.

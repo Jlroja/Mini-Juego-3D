@@ -157,9 +157,11 @@ body.jugando .btn-ver { display: none; }
   position: relative; display: grid; grid-template-columns: 1fr 1fr;
   width: min(1040px, calc(100vw - 60px), calc((100vh - 170px) * 1.45)); aspect-ratio: 1.45;
   perspective: 2400px; container-type: inline-size;
-  font-size: 1.24cqw;
 }
-.libro__hojas--una { grid-template-columns: 1fr; width: min(560px, calc(100vw - 40px), calc((100vh - 170px) * .72)); aspect-ratio: .72; font-size: max(13px, 2.5cqw); }
+.libro__hojas--una { grid-template-columns: 1fr; width: min(560px, calc(100vw - 40px), calc((100vh - 170px) * .72)); aspect-ratio: .72; }
+/* La letra crece con el libro (no con la ventana): así se ve igual en el computador y en el proyector */
+.libro__hojas .pagina { font-size: 2.35cqw; }
+.libro__hojas--una .pagina { font-size: 4.3cqw; }
 .libro__hojas--una .libro__pagina--der { display: none; }
 .libro__pagina { position: relative; min-width: 0; min-height: 0; }
 
@@ -184,8 +186,8 @@ body.jugando .btn-ver { display: none; }
 .pagina__contenido > :last-child { margin-bottom: 0; }
 .pagina__imagen { margin: 0 0 .8em; padding: .4em; background: #fff; border-radius: .3em; box-shadow: 0 .15em .5em rgba(58, 44, 26, .25); transform: rotate(-.6deg); }
 .pagina__imagen { width: fit-content; max-width: 100%; margin-inline: auto; }
-.pagina__imagen img { display: block; max-width: 100%; max-height: 15em; object-fit: contain; }
-.pagina__imagen .recorte { width: calc(7em * var(--r, 1.33)); max-width: 100%; aspect-ratio: var(--r, 1.33); margin: 0 auto; background-repeat: no-repeat; }
+.pagina__imagen img { display: block; max-width: 100%; max-height: 11.5em; object-fit: contain; }
+.pagina__imagen .recorte { width: calc(9em * var(--r, 1.33)); max-width: 100%; aspect-ratio: var(--r, 1.33); margin: 0 auto; background-repeat: no-repeat; }
 .pagina__numero { flex: none; padding: 0 0 4%; text-align: center; font-family: "Lilita One", sans-serif; font-size: .85em; color: #a08a66; }
 .pagina__cargando { margin-top: 40%; text-align: center; color: #a08a66; }
 .pagina--blanca { background: #fbf4e2; }
