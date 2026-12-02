@@ -1,0 +1,18 @@
+# Despliegue en Render (https://render.com) como sitio estático.
+# El juego no necesita compilarse: Render sirve los archivos tal cual.
+services:
+  - type: web
+    name: mini-juego-3d
+    runtime: static
+    branch: develop
+    buildCommand: echo "Sitio estatico, no requiere build"
+    staticPublishPath: ./
+    pullRequestPreviewsEnabled: false
+    headers:
+      # Los modelos 3D se sirven con su tipo correcto y en caché un día.
+      - path: /*.glb
+        name: Content-Type
+        value: model/gltf-binary
+      - path: /public/*
+        name: Cache-Control
+        value: public, max-age=86400

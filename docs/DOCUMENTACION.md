@@ -59,6 +59,10 @@ npm run runserver  # abre http://localhost:8000/
 
 **Atajo para probar:** abrir `http://localhost:8000/?jugar` entra directo al mundo, sin pasar por el menú.
 
+### Cómo publicarlo en Render
+
+El archivo `render.yaml` le dice a Render que el juego es un **sitio estático** (no se compila, se sirven los archivos tal cual desde la raíz, rama `develop`). En Render: **New → Blueprint**, elegir el repositorio y aceptar.
+
 ---
 
 ## 3. Estructura de carpetas
@@ -67,6 +71,7 @@ npm run runserver  # abre http://localhost:8000/
 mini-juego-3d/
 ├─ index.html              Página del juego
 ├─ package.json            Comandos del proyecto (npm run runserver)
+├─ render.yaml             Configuración para publicar el juego en Render
 ├─ README.md               Resumen corto del proyecto
 ├─ src/                    Código del juego
 │  ├─ main.js
@@ -487,3 +492,6 @@ Si una página tiene demasiado texto, aparece una barra para desplazarse dentro 
 - **Trabajo en equipo:** se quitaron la idea de repartir el proyecto y el ejemplo que había que preparar. Ahora habla de los muchos trabajos en grupo de la vida estudiantil, donde se comparten experiencia, formación y conocimientos.
 - **Cambio de carrera:** cuenta el paso de la Tecnología en Sistemas en Zarzal, lejos de la familia, a Ingeniería en Cali, una carrera profesional cerca de ella.
 - **Libro** (`linea-de-aprendizaje.md`): sigue teniendo 8 páginas, con las ideas clave ajustadas al nuevo guion.
+
+### 2026-12-02 — Archivo de despliegue
+- Se creó `render.yaml` para publicar el juego en Render como sitio estático (sin build, desde la rama `develop`). Los `.glb` se envían con su tipo correcto y lo de `public/` queda en caché un día.
