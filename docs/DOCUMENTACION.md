@@ -501,3 +501,6 @@ Si una página tiene demasiado texto, aparece una barra para desplazarse dentro 
 ### 2026-12-02 — Archivo de despliegue
 - Se creó `render.yaml` para publicar el juego en Render como sitio estático (sin build, desde la rama `develop`). Los `.glb` se envían con su tipo correcto y lo de `public/` queda en caché un día.
 - Se creó `vercel.json`: el primer despliegue en Vercel daba 404 porque Vercel publicaba solo `public/`. Ahora publica la raíz del proyecto.
+
+### 2026-12-02 — Libros sin texto de relleno
+- Se vació el texto de ejemplo ("Texto pendiente…") de las 7 cabañas que no tienen reflexión. Ahora su libro muestra solo la portada. La única con contenido es la Línea de aprendizaje.
