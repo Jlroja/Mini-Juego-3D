@@ -59,6 +59,10 @@ npm run runserver  # abre http://localhost:8000/
 
 **Atajo para probar:** abrir `http://localhost:8000/?jugar` entra directo al mundo, sin pasar por el menú.
 
+### Cómo publicarlo en Vercel
+
+El archivo `vercel.json` le dice a Vercel que publique **la carpeta raíz** sin compilar nada. Sin él, Vercel publica solo la carpeta `public/` (que no tiene `index.html`) y sale el error 404 "This page doesn't exist".
+
 ### Cómo publicarlo en Render
 
 El archivo `render.yaml` le dice a Render que el juego es un **sitio estático** (no se compila, se sirven los archivos tal cual desde la raíz, rama `develop`). En Render: **New → Blueprint**, elegir el repositorio y aceptar.
@@ -72,6 +76,7 @@ mini-juego-3d/
 ├─ index.html              Página del juego
 ├─ package.json            Comandos del proyecto (npm run runserver)
 ├─ render.yaml             Configuración para publicar el juego en Render
+├─ vercel.json             Configuración para publicar el juego en Vercel
 ├─ README.md               Resumen corto del proyecto
 ├─ src/                    Código del juego
 │  ├─ main.js
@@ -495,3 +500,4 @@ Si una página tiene demasiado texto, aparece una barra para desplazarse dentro 
 
 ### 2026-12-02 — Archivo de despliegue
 - Se creó `render.yaml` para publicar el juego en Render como sitio estático (sin build, desde la rama `develop`). Los `.glb` se envían con su tipo correcto y lo de `public/` queda en caché un día.
+- Se creó `vercel.json`: el primer despliegue en Vercel daba 404 porque Vercel publicaba solo `public/`. Ahora publica la raíz del proyecto.
